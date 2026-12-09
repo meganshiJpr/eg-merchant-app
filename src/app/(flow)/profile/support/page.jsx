@@ -65,7 +65,7 @@ export default function SupportPage() {
     <div className="min-h-screen bg-[#F4F6FC] pb-10">
       <SubHeader title="Help & Support" backHref="/profile" showImg={false} />
 
-      <div className="mx-auto max-w-md space-y-6 px-4 pt-5">
+      <div className="mx-auto max-w-md md:max-w-2xl lg:max-w-2xl space-y-6 px-4 pt-5">
         <div className="grid grid-cols-3 gap-3">
           {/* Card 1: Call us */}
           <a

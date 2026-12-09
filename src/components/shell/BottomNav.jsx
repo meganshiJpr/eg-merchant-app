@@ -17,7 +17,7 @@ export function BottomNav() {
   const { t } = useTranslation("common");
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 mx-auto flex max-w-app items-end justify-around border-t border-border bg-surface px-2 pb-2 pt-1.5">
+    <nav className="fixed inset-x-0 bottom-0 z-40 mx-auto flex max-w-app md:max-w-2xl lg:max-w-2xl items-end justify-around border-t border-border bg-surface px-2 pb-2 pt-1.5">
       {items.map((item, i) =>
         item ? (
           <Link

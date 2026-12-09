@@ -142,10 +142,7 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
     video.videoWidth > 0 &&
     video.videoHeight > 0
   ) {
-    // =====================================================
     // 1. PREVIEW CONTAINER SIZE
-    // =====================================================
-
     const previewContainer = canvas.parentElement;
 
     if (!previewContainer) {
@@ -166,16 +163,12 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
       return;
     }
 
-    // =====================================================
     // 2. ACTUAL CAMERA SIZE
-    // =====================================================
 
     const videoWidth = video.videoWidth;
     const videoHeight = video.videoHeight;
 
-    // =====================================================
     // 3. OBJECT-COVER CROP
-    // =====================================================
 
     const containerRatio =
       containerWidth / containerHeight;
@@ -208,23 +201,18 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
         (videoHeight - sourceHeight) / 2;
     }
 
-    // =====================================================
-    // 4. CANVAS SIZE
-    // =====================================================
 
-    /*
-      Keep a higher resolution than the UI preview.
-
-      2x preview dimensions gives better
-      recording quality while maintaining
-      the same aspect ratio.
-    */
-
-    const targetWidth =
+    const rawTargetWidth =
       Math.round(containerWidth * 2);
 
-    const targetHeight =
+    const rawTargetHeight =
       Math.round(containerHeight * 2);
+
+    const targetWidth =
+      rawTargetWidth - (rawTargetWidth % 2);
+
+    const targetHeight =
+      rawTargetHeight - (rawTargetHeight % 2);
 
     if (
       canvas.width !== targetWidth ||
@@ -238,9 +226,8 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
       canvas.getContext("2d");
 
     if (ctx) {
-      // ===================================================
       // 5. DRAW EXACT SAME CROP AS object-cover
-      // ===================================================
+   
 
       ctx.drawImage(
         video,
@@ -258,9 +245,7 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
         canvas.height
       );
 
-      // ===================================================
       // 6. LOCATION OVERLAY
-      // ===================================================
 
       const currentLoc =
         videoLocationRef.current;
@@ -269,9 +254,7 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
         const width = canvas.width;
         const height = canvas.height;
 
-        // =================================================
         // RESPONSIVE CARD SIZE
-        // =================================================
 
         const cardWidth =
           width * 0.62;
@@ -288,9 +271,7 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
           cardWidth -
           marginRight;
 
-        // =================================================
         // RESPONSIVE FONT
-        // =================================================
 
         const titleFontSize =
           Math.max(
@@ -323,9 +304,7 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
           cardWidth -
           cardPadding * 2;
 
-        // =================================================
         // TEXT WRAP
-        // =================================================
 
         const wrapText = (
           text,
@@ -641,7 +620,7 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
     };
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  if (!isOpen) return null; 
 
   const getScriptText = () => {
     if (!videoScriptData) return "";
@@ -709,16 +688,41 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
         recordStream = canvasStream;
       }
 
-      const mimeType = [
-        "video/webm;codecs=vp9,opus",
-        "video/webm;codecs=vp8,opus",
-        "video/webm",
-        "video/mp4",
-      ].find((type) => MediaRecorder.isTypeSupported(type));
+      const isSafari =
+        typeof navigator !== "undefined" &&
+        (/^((?!chrome|android).)*safari/i.test(navigator.userAgent) ||
+          /iPad|iPhone|iPod/.test(navigator.userAgent));
+
+      const candidateMimes = isSafari
+        ? ["video/mp4"]
+        : [
+            "video/webm;codecs=vp9,opus",
+            "video/webm;codecs=vp8,opus",
+            "video/webm",
+            "video/mp4",
+          ];
+
+      let mimeType = "";
+      for (const candidate of candidateMimes) {
+        if (
+          typeof MediaRecorder !== "undefined" &&
+          MediaRecorder.isTypeSupported(candidate)
+        ) {
+          mimeType = candidate;
+          break;
+        }
+      }
+
+      const recorderOptions = {
+        videoBitsPerSecond: 1500000,
+      };
+      if (mimeType) {
+        recorderOptions.mimeType = mimeType;
+      }
 
       const mediaRecorder = new MediaRecorder(
         recordStream,
-        mimeType ? { mimeType } : undefined
+        recorderOptions
       );
 
       mediaRecorderRef.current = mediaRecorder;
@@ -730,8 +734,10 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
       };
 
       mediaRecorder.onstop = () => {
+        const actualMime =
+          mediaRecorder.mimeType || mimeType || (isSafari ? "video/mp4" : "video/webm");
         const blob = new Blob(chunksRef.current, {
-          type: mediaRecorder.mimeType || "video/webm",
+          type: actualMime,
         });
 
         if (!blob.size) {
@@ -740,8 +746,10 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
           return;
         }
 
-        const extension = blob.type.includes("mp4") ? "mp4" : "webm";
-        const videoFile = new File([blob], `video.${extension}`, { type: blob.type });
+        const isMp4 = actualMime.includes("mp4");
+        const extension = isMp4 ? "mp4" : "webm";
+        const fileMime = isMp4 ? "video/mp4" : "video/webm";
+        const videoFile = new File([blob], `video.${extension}`, { type: fileMime });
 
         setRecordedVideo(videoFile);
         setVideoPreview(URL.createObjectURL(videoFile));
@@ -756,7 +764,7 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
         stopCameraStream();
       };
 
-      mediaRecorder.start();
+      mediaRecorder.start(1000);
       setIsRecording(true);
 
       let seconds = 0;
@@ -798,13 +806,13 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
     }
     setIsRecording(false);
   };
-
+ 
   const handleSubmit = async () => {
     if (!(recordedVideo instanceof File)) {
       setErrorMsg("Please record or select a video first.");
       return;
     }
-
+ 
     setErrorMsg("");
     setSubmitting(true);
     try {
@@ -1007,11 +1015,18 @@ export function VideoKycModal({ isOpen, onClose, onSuccess }) {
                 ↻ Re-record Video
               </button>
               <button
+                type="button"
                 disabled={submitting}
                 onClick={handleSubmit}
-                className="flex-1 rounded-xl bg-primary py-3 font-display text-[14px] font-bold text-white shadow-sm hover:opacity-95 disabled:opacity-50 transition"
+                className="flex-1 rounded-xl bg-primary py-3 font-display text-[14px] font-bold text-white shadow-sm hover:opacity-95 disabled:opacity-60 transition flex items-center justify-center gap-2 cursor-pointer"
               >
-                {submitting ? "Uploading..." : "Upload Video KYC"}
+                {submitting ? (
+                  <>
+                    <span>Uploading Video...</span>
+                  </>
+                ) : (
+                  <span>Upload Video KYC</span>
+                )}
               </button>
             </div>
           )}

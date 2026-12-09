@@ -56,7 +56,7 @@ export function ReportHeaderFilterBar({
 
       {/* Date Quick Tabs */}
       {dateTabs && dateTabs.length > 0 && (
-        <div className="flex gap-2 overflow-x-auto no-scrollbar">
+        <div className="flex gap-2 md:gap-5 lg:gap-5 overflow-x-auto no-scrollbar">
           {dateTabs.map((tab) => (
             <button
               key={tab.id}

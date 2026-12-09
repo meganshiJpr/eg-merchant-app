@@ -312,7 +312,7 @@ export default function ManualDepositPage() {
       </div>
 
       {/* FIXED BOTTOM SUBMIT BAR */}
-      <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-app border-t border-border bg-surface p-3 shadow-lg">
+      <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-app md:max-w-2xl lg:max-w-2xl border-t border-border bg-surface p-3 shadow-lg">
         <button
           type="button"
           disabled={!isFormValid || submitting}

@@ -29,6 +29,8 @@ export function BankAccountsTab() {
   const [ifsc, setIfsc] = useState("");
   const [accountType, setAccountType] = useState("Current");
   const [mpin, setMpin] = useState("");
+  const [isPrimary, setIsPrimary] = useState(false);
+
 
   const [submitting, setSubmitting] = useState(false);
   const [submittingErr, setSubmittingErr] = useState("");
@@ -50,6 +52,7 @@ export function BankAccountsTab() {
           status: isApproved ? "approved" : isRejected ? "rejected" : "pending",
           tag: item.bank_status || (isApproved ? "Verified" : isRejected ? "Rejected" : "Processing"),
           reason: item.bank_reject_reason || "",
+          primary: item.is_primary === "1",
         };
       });
       setBanks(formatted);
@@ -74,6 +77,7 @@ export function BankAccountsTab() {
     setIfsc("");
     setAccountType("Current");
     setMpin("");
+    setIsPrimary(false);
     setSubmitting(false);
     setSubmittingErr("");
   }
@@ -92,6 +96,7 @@ export function BankAccountsTab() {
         ifsc_code: ifsc.trim().toUpperCase(),
         account_type: accountType,
         mpin,
+        is_primary: isPrimary,
       });
 
       const isSuccess =
@@ -167,6 +172,7 @@ export function BankAccountsTab() {
 
       <Sheet open={open} onClose={() => { setOpen(false); resetForm(); }}>
         <div className="mb-3 font-display text-[15px] font-semibold">{t("profile:banks.sheetTitle")}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain no-scrollbar p-2">
         <div className="flex flex-col gap-3">
           <div>
             <label className="mb-1.5 block text-[12px] font-semibold text-text-2">{t("profile:banks.holderLabel")}</label>
@@ -249,6 +255,15 @@ export function BankAccountsTab() {
               className="mono w-full rounded-xl border-[1.5px] border-border bg-surface px-3.5 py-3 text-[14px] outline-none focus:border-primary"
             />
           </div>
+            <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-surface py-3 text-[13px] font-medium text-text-2">
+            <input
+              type="checkbox"
+              checked={isPrimary}
+              onChange={(e) => setIsPrimary(e.target.checked)}
+              className="h-4 w-4 accent-primary"
+            />
+            Set bank as default
+          </label>
         </div>
 
         {submittingErr && (
@@ -256,7 +271,7 @@ export function BankAccountsTab() {
             {submittingErr}
           </div>
         )}
-
+        </div>
         <button
           type="button"
           disabled={!valid || submitting}

@@ -45,7 +45,7 @@ export function BillPaymentsView({ onClose }) {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-[#f4f5fa] max-w-app mx-auto shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#f4f5fa] max-w-app md:max-w-2xl lg:max-w-2xl mx-auto shadow-2xl overflow-hidden">
       {/* 1. BLUE HEADER BAR */}
       <div className="sticky top-0 z-30 flex items-center justify-between bg-[#0112FE] px-4 py-3.5 text-white shadow-md">
         <div className="flex items-center gap-3">

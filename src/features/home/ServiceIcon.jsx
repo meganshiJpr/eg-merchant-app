@@ -24,10 +24,13 @@ const paths = {
   <rect x="14" y="14" width="4" height="1.5" rx=".5"></rect>
 </svg>,
   loanrepayment: <><rect x="2" y="6" width="14" height="9.5" rx="2" /><path d="M15.5 15H20l-1.8-1.8 1.4-1.4 3.9 3.9-3.9 3.9-1.4-1.4L20 16.5h-4.5Z" /></>,
-
+  aepswallet:<path d="M3 5h18a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 21 19H3a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 3 5Zm1 4v2h16V9Zm0 5v2h9v-2Z" />,
+  balanceEnquiry:<path d="M4 3.5h9.5a3 3 0 0 1 3 3V20.5H7a3 3 0 0 1-3-3Zm3 4h7v1.6H7Zm0 3.5h7v1.6H7Z" />,
   aeps: <><circle cx="12" cy="12" r="9.5" /><circle cx="12" cy="12" r="4.3" fill="var(--surface)" /></>,
   dmt: <><rect x="2" y="6" width="14" height="9.5" rx="2" /><path d="M15.5 15H20l-1.8-1.8 1.4-1.4 3.9 3.9-3.9 3.9-1.4-1.4L20 16.5h-4.5Z" /></>,
   aadhaarpay: <><rect x="1.8" y="4.5" width="20.4" height="15" rx="2.2" /><circle cx="8" cy="10.5" r="2.6" fill="var(--surface)" /></>,
+  cashWithdrawal: <><rect x="2" y="6" width="14" height="9.5" rx="2" /><path d="M15.5 15H20l-1.8-1.8 1.4-1.4 3.9 3.9-3.9 3.9-1.4-1.4L20 16.5h-4.5Z" /></>,
+  upicashwithdrawal: <><path d="M12 2v7M9 6l3 3 3-3" stroke="currentColor" strokeWidth="2.1" fill="none" strokeLinecap="round" /><rect x="2.5" y="11" width="19" height="10.5" rx="2" /></>,
   ministmt: <path d="M6 2h12v20l-2.5-1.6L13 22l-2.5-1.6L8 22l-2-1.6Zm3 6h6v1.8H9Zm0 4h6v1.8H9Z" />,
   cashdep: <><path d="M12 2v7M9 6l3 3 3-3" stroke="currentColor" strokeWidth="2.1" fill="none" strokeLinecap="round" /><rect x="2.5" y="11" width="19" height="10.5" rx="2" /></>,
   matm: <path d="M4 2h16v13H4Zm2 2v9h12V4ZM7 17h10l2 5H5Z" />,

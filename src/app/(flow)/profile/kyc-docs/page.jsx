@@ -4,13 +4,21 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SubHeader } from "@/components/ui/SubHeader";
 import { useAuthStore } from "@/lib/auth/store";
-import { getUserKyc, getKycTermsAndConditions } from "@/features/profile/api";
+import {
+  getUserKyc,
+  getKycTermsAndConditions,
+  getMerchantShops,
+} from "@/features/profile/api";
 
 import { KycDocCard } from "@/features/profile/components/kyc/KycDocCard";
 import { AadhaarKycModal } from "@/features/profile/components/kyc/AadhaarKycModal";
 import { PanKycModal } from "@/features/profile/components/kyc/PanKycModal";
 import { SelfieKycModal } from "@/features/profile/components/kyc/SelfieKycModal";
 import { VideoKycModal } from "@/features/profile/components/kyc/VideoKycModal";
+import { ShopImageKycModal } from "@/features/profile/components/shop/ShopImageKycModal";
+import { ShopVideoKycModal } from "@/features/profile/components/shop/ShopVideoKycModal";
+import { ShopsManagementCard } from "@/features/profile/components/shop/ShopsManagementCard";
+import { ShopDetailsModal } from "@/features/profile/components/shop/ShopDetailsModal";
 
 export default function KycDocsPage() {
   const router = useRouter();
@@ -21,6 +29,19 @@ export default function KycDocsPage() {
   const [panStatus, setPanStatus] = useState("pending");
   const [selfieStatus, setSelfieStatus] = useState("pending");
   const [videoStatus, setVideoStatus] = useState("pending");
+  const [shopStatus, setShopStatus] = useState("pending");
+  const [shopImageStatus, setShopImageStatus] = useState("pending");
+  const [shopVideoStatus, setShopVideoStatus] = useState("pending");
+
+  // Multi-Shop Management States
+  const [merchantShops, setMerchantShops] = useState({
+     total_shops: 0,
+  is_enable_multiple_shop: false,
+  shops: [],
+  });
+  const [loadingShops, setLoadingShops] = useState(false);
+  const [activeShopForKyc, setActiveShopForKyc] = useState(null);
+  const [selectedShopForDetails, setSelectedShopForDetails] = useState(null);
 
   const [isAgreementSigned, setIsAgreementSigned] = useState(false);
   const [agreementPdfUrl, setAgreementPdfUrl] = useState("");
@@ -97,8 +118,29 @@ export default function KycDocsPage() {
     }
   };
 
+  const fetchMerchantShopsList = async () => {
+    setLoadingShops(true);
+    try {
+      const res = await getMerchantShops();
+      const responseData = res?.data ?? res;
+        setMerchantShops({
+      total_shops: responseData?.total_shops ?? 0,
+      is_enable_multiple_shop:
+        responseData?.is_enable_multiple_shop ?? false,
+      shops: Array.isArray(responseData?.shops)
+        ? responseData.shops
+        : [],
+    });
+    } catch (err) {
+      console.warn("fetchMerchantShopsList error:", err);
+    } finally {
+      setLoadingShops(false);
+    }
+  };
+
   useEffect(() => {
     fetchKycStatus();
+    fetchMerchantShopsList();
   }, []);
 
 
@@ -147,9 +189,6 @@ export default function KycDocsPage() {
     }
   };
 
-  // const isAadhaarAndPanApproved =
-  // normalizeStatus(aadhaarStatus) === "Approved" &&
-  // normalizeStatus(panStatus) === "Approved";
 
   return (
     <>
@@ -242,6 +281,32 @@ export default function KycDocsPage() {
               }
             />
 
+            {/* Unified Shops Management & Verification Card */}
+            <ShopsManagementCard
+               shops={merchantShops.shops}
+              totalShops={merchantShops.total_shops}
+              isEnableMultipleShop={merchantShops.is_enable_multiple_shop}
+              loading={loadingShops}
+              onAddShop={() => router.push("/profile/shop-verification")}
+              onVerifyImage={(shop) => {
+                setActiveShopForKyc(shop);
+                setFlowStep("shop_image");
+              }}
+              onVerifyVideo={(shop) => {
+                setActiveShopForKyc(shop);
+                setFlowStep("shop_video");
+              }}
+              onViewDetails={(shop) => {
+                setSelectedShopForDetails(shop);
+              }}
+              onRetryShopDetails={(shop) => {
+                if (typeof window !== "undefined") {
+                  sessionStorage.setItem("edit_shop_data", JSON.stringify(shop));
+                }
+                router.push("/profile/shop-verification");
+              }}
+            />
+
             {/* Note Box */}
             {normalizeStatus(panStatus) !== "Approved" && (
               <div className="flex items-start gap-3 rounded-2xl border border-border bg-surface-2 p-4 text-[12px] text-text-2">
@@ -296,6 +361,43 @@ export default function KycDocsPage() {
           setVideoStatus("Processing");
           setFlowStep("none");
         }}
+      />
+
+      <ShopImageKycModal
+        isOpen={flowStep === "shop_image"}
+        shop={activeShopForKyc}
+        onClose={() => {
+          setFlowStep("none");
+          setActiveShopForKyc(null);
+        }}
+        onSuccess={() => {
+          setShopImageStatus("Processing");
+          setFlowStep("none");
+          setActiveShopForKyc(null);
+          fetchMerchantShopsList();
+        }}
+      />
+
+      <ShopVideoKycModal
+        isOpen={flowStep === "shop_video"}
+        shop={activeShopForKyc}
+        onClose={() => {
+          setFlowStep("none");
+          setActiveShopForKyc(null);
+        }}
+        onSuccess={() => {
+          setShopVideoStatus("Processing");
+          setFlowStep("none");
+          setActiveShopForKyc(null);
+          fetchMerchantShopsList();
+        }}
+      />
+
+      {/* Future-Ready Shop Details Modal */}
+      <ShopDetailsModal
+        isOpen={Boolean(selectedShopForDetails)}
+        shop={selectedShopForDetails}
+        onClose={() => setSelectedShopForDetails(null)}
       />
     </>
   );

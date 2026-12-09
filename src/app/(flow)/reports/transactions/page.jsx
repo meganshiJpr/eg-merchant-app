@@ -229,7 +229,7 @@ console.log("Loading transactions with payload:", payload);
   }
 
   return (
-    <div className="min-h-screen bg-[#f4f5fa] pb-24 max-w-app mx-auto text-text-1">
+    <div className="min-h-screen bg-[#f4f5fa] pb-24 max-w-app md:max-w-2xl lg:max-w-2xl mx-auto text-text-1">
       {/* HEADER */}
       <SubHeader title="Transactions History" backHref="/reports" />
 
@@ -308,15 +308,15 @@ console.log("Loading transactions with payload:", payload);
                   {/*top row*/}
                   <div className="flex items-center justify-between ">
                     <div>
-                      <span className="font-display text-[12px] font-bold text-text-1">
+                      <span className="font-display text-[12px] lg:text-[13px] md:text-[13px] font-bold text-text-1">
                         Order Id :{item.order_id || item.id || "-"}
                       </span>
-                      <div className="text-[11px] font-medium text-text-3 mt-0.5">
+                      <div className="text-[11px] lg:text-[13px] md:text-[13px] font-medium text-text-3 mt-0.5">
                         {formatRequestTime(item.request_time)}
                       </div>
                     </div>
                     <div className="text-right">
-                      <span className="mono text-[15px] font-extrabold text-text-1">
+                      <span className="mono text-[15px] lg:text-[16px] md:text-[16px] font-extrabold text-text-1">
                         ₹{inr(rawAmt)}
                       </span>
                       <div className="mt-1">
@@ -326,7 +326,7 @@ console.log("Loading transactions with payload:", payload);
                             e.stopPropagation();
                             openReceipt(item);
                           }}
-                          className="inline-flex items-center gap-1 rounded-lg border border-border px-1 py-1 text-[10px] font-semibold text-text-2 hover:bg-page active:scale-95 transition"
+                          className="inline-flex items-center gap-1 rounded-lg border border-border px-1 py-1 text-[10px] lg:text-[11px] md:text-[11px] font-semibold text-text-2 hover:bg-page active:scale-95 transition"
                         >
                           {isSuccess ? "Repay" : "Retry"}
                           <svg viewBox="0 0 24 24" className="h-2 w-2 fill-none stroke-current" strokeWidth="2.5">
@@ -343,7 +343,7 @@ console.log("Loading transactions with payload:", payload);
                       <img
                         src={getLogoUrl(item)}
                         alt={opName}
-                        className="h-10 w-10 flex-none  object-contain p-1"
+                        className="h-10 w-10 lg:h-12 lg:w-12 flex-none  object-contain p-1"
                         onError={(e) => {
                           e.target.onerror = null;
                           e.target.src = `${operatorImgBase}${dummyImg}`;
@@ -351,17 +351,17 @@ console.log("Loading transactions with payload:", payload);
                       />
 
                       <div>
-                        <div className="font-display text-[12px] font-bold text-text-1 truncate max-w-[180px]">
+                        <div className="font-display text-[12px] lg:text-[13px] md:text-[13px] font-bold text-text-1 truncate max-w-[180px]">
                           {item.operator_name || "-"}
                         </div>
-                        <div className="mono text-[11px] font-medium text-text-2">
+                        <div className="mono text-[11px] lg:text-[12px] md:text-[12px] font-medium text-text-2">
                           {item.number|| "-"}
                         </div>
                       </div>
                     </div>
 
                     <span
-                      className={`rounded-md border px-1 py-1 text-[9px] font-extrabold uppercase tracking-wide ${
+                      className={`rounded-md border px-1 py-1 text-[9px] lg:text-[10px] md:text-[10px] font-extrabold uppercase tracking-wide ${
                         isSuccess
                           ? "border-emerald-500/40 bg-emerald-50 text-emerald-600"
                           : isFailed
@@ -374,7 +374,7 @@ console.log("Loading transactions with payload:", payload);
                   </div>
 
                   {/* bottom row */}
-                  <div className=" text-[11px] font-medium text-text-2">
+                  <div className=" text-[11px] lg:text-[12px] md:text-[12px] font-medium text-text-2">
                     Operator Ref: <span className="mono font-semibold">{item.operator_ref || "No records found"}</span>
                   </div>
                 </div>

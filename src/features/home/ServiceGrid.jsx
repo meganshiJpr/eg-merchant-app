@@ -79,7 +79,8 @@ export function ServiceGrid() {
               </button>
             )}
           </div>
-          <div className="grid grid-cols-4 gap-x-1 gap-y-3">
+          {/* grid grid-cols-[repeat(auto-fit,minmax(75px,1fr))] gap-x-2 gap-y-3 */}
+          <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-6 gap-x-1 gap-y-3">
             {g.items.map((s) => (
               <Tile key={s.key} s={s} />
             ))}

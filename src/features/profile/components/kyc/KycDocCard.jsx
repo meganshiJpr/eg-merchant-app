@@ -29,7 +29,7 @@ export function KycDocCard({
           type="button"
           onClick={onDownload}
           disabled={isDownloading}
-          className="flex items-center gap-1.5 rounded-xl bg-teal-soft px-2 py-1 font-display text-[10px] font-bold text-teal shadow-xs active:scale-95 transition disabled:opacity-60 cursor-pointer"
+          className="flex items-center gap-1.5 rounded-xl bg-teal-soft px-2 py-1 font-display text-[12px] font-bold text-teal shadow-xs active:scale-95 transition disabled:opacity-60 cursor-pointer"
         >
           {isDownloading ? (
             <>
@@ -38,7 +38,7 @@ export function KycDocCard({
             </>
           ) : (
             <>
-              <span>Download Agreement</span>
+              <span>Download</span>
             </>
           )}
         </button>

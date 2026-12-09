@@ -173,7 +173,7 @@ export function PaymentSuccessful({ receiptData, onClose, playSound = true }) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f4f5fa] max-w-app mx-auto text-text-1 pb-24 shadow-2xl">
+    <div className="flex min-h-screen flex-col bg-[#f4f5fa] max-w-app md:max-w-2xl lg:max-w-2xl mx-auto text-text-1 pb-24 shadow-2xl">
       {/* 1. HEADER WITH RECEIPT TITLE & BHARAT ASSURED LOGO */}
       <div className="sticky top-0 z-30 flex items-center border-b border-border bg-surface px-4 py-3 shadow-2xs">
         <button
@@ -275,7 +275,7 @@ export function PaymentSuccessful({ receiptData, onClose, playSound = true }) {
       </div>
 
       {/* 4. BOTTOM STICKY ACTION BUTTONS */}
-      <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-app border-t border-border bg-surface p-3 shadow-lg flex items-center gap-3">
+      <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-app md:max-w-2xl lg:max-w-2xl border-t border-border bg-surface p-3 shadow-lg flex items-center gap-3">
         <button
           type="button"
           onClick={handleShare}

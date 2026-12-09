@@ -38,7 +38,7 @@ export function Sheet({
     <>
       <div className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs transition-opacity" onClick={handleManualClose} aria-hidden />
       <div
-        className="fixed inset-x-0 bottom-0 z-50 mx-auto max-w-app"
+        className="fixed inset-x-0 bottom-0 z-50 mx-auto max-w-app md:max-w-2xl lg:max-w-2xl"
       >
         {/* Close button */}
         <button

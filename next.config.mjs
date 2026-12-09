@@ -22,7 +22,8 @@ const nextConfig = {
       {
         source: "/api-proxy/:path*",
         // destination: "https://staging.paybyapis.com/:path*",
-        destination: "https://merchant.egpayment.com/:path*",
+        //  destination: "https://merchant.egpayment.com/:path*",
+        destination: "https://fires-contest-cho-present.trycloudflare.com//:path*",
       }, 
     ];
   },

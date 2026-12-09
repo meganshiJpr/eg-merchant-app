@@ -116,8 +116,6 @@ export function ProfileDetails({ onSave }) {
             parsed.tempToken ||
             parsed.logintoken ||
             parsed.token ||
-            parsed.rawResponse?.logintoken ||
-            parsed.data?.logintoken ||
             "";
           if (tokenVal) {
             setTempToken(tokenVal);

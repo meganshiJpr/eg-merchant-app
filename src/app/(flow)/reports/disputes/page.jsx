@@ -183,7 +183,7 @@ export default function DisputesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5fa] pb-24 max-w-app mx-auto text-text-1">
+    <div className="min-h-screen bg-[#f4f5fa] pb-24 max-w-app md:max-w-2xl lg:max-w-2xl mx-auto text-text-1">
       <SubHeader title="Disputes & Complaints" backHref="/reports" showImg={false} />
 
       <div className="p-4 space-y-4">

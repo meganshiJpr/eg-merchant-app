@@ -213,9 +213,7 @@ export function ReceiptView() {
 
   const walletBalance = Number(
     details.wallet_balance ??
-    flow.walletBalance ??
-    flow.wallet?.balance ??
-    850
+    flow.walletBalance
   );
 
   const walletAmount = useWallet ? Math.min(amount, walletBalance) : 0;
@@ -476,24 +474,24 @@ export function ReceiptView() {
 
         {/* FULL PAYMENT SUMMARY CARD (Payment Breakdown) */}
         <div className="mt-1 rounded-2xl border border-border bg-surface px-4 py-3.5 shadow-xs">
-          <div className="mb-2 text-[12px] font-bold uppercase tracking-wider text-text-3">
+          <div className="mb-2 text-[12px] lg:text-[13px] md:text-[13px] font-bold uppercase tracking-wider text-text-3">
             Payment Breakdown
           </div>
 
-          <div className="flex items-center justify-between py-1.5 text-[13px]">
+          <div className="flex items-center justify-between py-1.5 text-[13px] lg:text-[15px] md:text-[15px]">
             <span className="text-text-3">Recharge amount</span>
             <span className="mono font-medium text-text-1">Rs {inr(amount)}</span>
           </div>
           {/* 
           {useWallet && (
-            <div className="flex items-center justify-between py-1.5 text-[13px]">
+            <div className="flex items-center justify-between py-1.5 text-[13px] ">
               <span className="text-text-3">Paid from UPI</span>
               <span className="mono font-medium text-text-1">Rs {inr(walletAmount)}</span>
             </div>
           )} */}
 
           {/* Convenience Charge Fee (CCF) */}
-          <div className="flex items-center justify-between py-1.5 text-[13px]">
+          <div className="flex items-center justify-between py-1.5 text-[13px] lg:text-[15px] md:text-[15px]">
             <span className="text-text-3">{details?.ccf_title || "Convenience fee"}</span>
             {Number(details?.ccf) > 0 ? (
               <div className="flex items-center gap-1.5">
@@ -516,14 +514,14 @@ export function ReceiptView() {
 
           {/* Cashback discount */}
           {details?.cashback_discount>0 && (
-            <div className="flex items-center justify-between py-1.5 text-[13px]">
+            <div className="flex items-center justify-between py-1.5 text-[13px] lg:text-[15px] md:text-[15px]">
               <span className="text-text-3">Cashback discount</span>
               <span className="mono font-medium text-text-1">Rs {details?.cashback_discount}</span>
             </div>
           )}
 
           {!useWallet && (
-            <div className="flex items-center justify-between py-1.5 text-[13px]">
+            <div className="flex items-center justify-between py-1.5 text-[13px] lg:text-[15px] md:text-[15px]">
               <span className="text-text-3">Amount to add</span>
               <span className="mono font-medium text-red-500">Rs {inr(amount)}</span>
             </div>
@@ -532,18 +530,17 @@ export function ReceiptView() {
           <div className="my-1 border-t border-dashed border-border" />
 
           <div className="flex items-center justify-between py-1.5">
-            <span className="text-[13.5px] font-bold text-text-1">
+            <span className="text-[13.5px] lg:text-[15px] md:text-[15px] font-bold text-text-1">
               {useWallet ? "Amount to be paid" : "Total payable"}
             </span>
-            <span className="mono text-[14px] font-bold text-text-1">
+            <span className="mono text-[14px] lg:text-[16px] md:text-[16px] font-bold text-text-1">
               Rs {inr(details?.total_payable || amount)}
             </span>
           </div>
         </div>
 
           {/* Avoid UPI Charges Card */}
-          <div className="mt-3 rounded-2xl border border-amber-300 bg-[#FFF9E6] p-3.5 shadow-xs">
-            {/* Top Banner Header */}
+          {/* <div className="mt-3 rounded-2xl border border-amber-300 bg-[#FFF9E6] p-3.5 shadow-xs">
             <div className="flex items-start gap-2.5">
               <div className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-orange-500 font-bold text-white text-[13px] shadow-xs mt-0.5">
                 !
@@ -569,7 +566,6 @@ export function ReceiptView() {
               </div>
             </div>
 
-            {/* Inner White Card */}
             <div className="mt-3 rounded-xl border border-amber-200/60 bg-white p-3 shadow-2xs">
               <div className="flex items-center gap-1.5 text-[12px] font-bold text-gray-800">
                 <svg viewBox="0 0 24 24" className="h-4 w-4 stroke-gray-700 fill-none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -613,7 +609,6 @@ export function ReceiptView() {
             )}
             </div>
 
-            {/* Action Button */}
             <button
               type="button"
               className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 px-4 py-3 text-[13px] font-bold text-white shadow-md active:scale-[0.985] transition"
@@ -641,15 +636,15 @@ export function ReceiptView() {
             </svg>
               <span>{paymentDetails?.pg_split_payments?.button_text}</span>
             </button>
-          </div>
+          </div> */}
       </div>
 
       {/* Bottom Payment Button */}
-      <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-app border-t border-border bg-surface p-3 shadow-lg">
+      <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-app md:max-w-2xl lg:max-w-2xl border-t border-border bg-surface p-3 shadow-lg">
         <button
           type="button"
           onClick={handlePayment}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3.5 font-display text-[13.5px] font-semibold text-white active:scale-[0.985] disabled:opacity-40 disabled:active:scale-100 transition shadow-xs"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3.5 font-display text-[13.5px] lg:text-[15px] md:text-[15px] font-semibold text-white active:scale-[0.985] disabled:opacity-40 disabled:active:scale-100 transition shadow-xs"
         >
           <span>Proceed to pay</span>
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20">
@@ -679,41 +674,41 @@ export function ReceiptView() {
             <div className="flex-1 overflow-y-auto min-h-0 no-scrollbar py-3.5 flex flex-col gap-4">
               <div className="grid grid-cols-4 divide-x divide-border rounded-xl bg-page/50 py-2.5 text-center">
                 <div className="px-1 min-w-0">
-                  <div className="text-[10px] leading-tight break-words min-h-[24px] font-extrabold text-text-1">{calls}</div>
-                  <div className="mt-0.5 text-[10.5px] font-medium text-text-3">Calls</div>
+                  <div className="text-[10px] lg:text-[14px] md:text-[14px] leading-tight break-words min-h-[24px] font-extrabold text-text-1">{calls}</div>
+                  <div className="mt-0.5 text-[10.5px] lg:text-[12.5px] md:text-[12.5px] font-medium text-text-3">Calls</div>
                 </div>
                 <div className="px-1 min-w-0">
-                  <div className="break-words min-h-[24px] text-[10px] leading-tight font-extrabold text-text-1">{sms}</div>
-                  <div className="mt-0.5 text-[10.5px] font-medium text-text-3">SMS</div>
+                  <div className="break-words min-h-[24px] text-[10px] lg:text-[14px] md:text-[14px] leading-tight font-extrabold text-text-1">{sms}</div>
+                  <div className="mt-0.5 text-[10.5px] lg:text-[12.5px] md:text-[12.5px] font-medium text-text-3">SMS</div>
                 </div>
                 <div className="px-1 min-w-0">
-                  <div className="text-[10px] font-extrabold text-text-1 break-words leading-tight min-h-[24px]">{data}</div>
-                  <div className="mt-0.5 text-[10.5px] font-medium text-text-3">Data</div>
+                  <div className="text-[10px] lg:text-[14px] md:text-[14px] truncate font-extrabold text-text-1 break-words leading-tight min-h-[24px]">{data}</div>
+                  <div className="mt-0.5 text-[10.5px] lg:text-[12.5px] md:text-[12.5px] font-medium text-text-3">Data</div>
                 </div>
                 <div className="px-1 min-w-0">
-                  <div className="text-[10px] font-extrabold text-text-1 break-words leading-tight min-h-[24px]">{validity}</div>
-                  <div className="mt-0.5 text-[10.5px] font-medium text-text-3">Validity</div>
+                  <div className="text-[10px] lg:text-[14px] md:text-[14px] font-extrabold text-text-1 break-words leading-tight min-h-[24px]">{validity}</div>
+                  <div className="mt-0.5 text-[10.5px] lg:text-[12.5px] md:text-[12.5px] font-medium text-text-3">Validity</div>
                 </div>
               </div>
 
               {description && (
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-text-3">Description</div>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-text-2 whitespace-pre-line">{description}</p>
+                  <div className="text-[11px] lg:text-[12px] md:text-[12px] font-bold uppercase tracking-wider text-text-3">Description</div>
+                  <p className="mt-1.5 text-[12.5px] lg:text-[14px] md:text-[14px] leading-relaxed text-text-2 whitespace-pre-line">{description}</p>
                 </div>
               )}
 
               {additionalBenefits.length > 0 && (
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-text-3">Additional Benefits</div>
+                  <div className="text-[11px] lg:text-[12px] md:text-[12px] font-bold uppercase tracking-wider text-text-3">Additional Benefits</div>
                   <div className="mt-2 flex flex-col divide-y divide-border">
                     {additionalBenefits.map((b, bIdx) => (
                       <div key={bIdx} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
                         <BenefitAvatar item={b} index={bIdx} />
                         <div className="min-w-0 flex-1">
-                          <span className="block text-[13px] font-bold text-text-1">{b.title}</span>
+                          <span className="block text-[13px] lg:text-[14px] md:text-[14px] font-bold text-text-1">{b.title}</span>
                           {b.description && (
-                            <span className="block text-[11.5px] font-medium text-text-3">{b.description}</span>
+                            <span className="block text-[11.5px] lg:text-[12.5px] md:text-[12.5px] font-medium text-text-3">{b.description}</span>
                           )}
                         </div>
                       </div>

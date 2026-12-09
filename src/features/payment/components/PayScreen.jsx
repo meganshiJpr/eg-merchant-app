@@ -8,7 +8,6 @@ import { useWallet } from "@/lib/store/wallet";
 import { useToast } from "@/components/ui/Toast";
 import { useRecharge } from "@/features/recharge/store";
 import { Sheet } from "@/components/ui/Sheet";
-import { MpinSheet } from "@/features/recharge/components/MpinSheet";
 import { inr } from "@/utils/format";
 import { fetchPaymentDetails } from "@/features/recharge/api";
 import { ViewPlan } from "./ViewPlan";
@@ -20,13 +19,6 @@ const UPI_APPS = [
   { n: "Other UPI app", c: "#5B5F73", a: "UPI" },
 ];
 
-function statusFromPin(pin) {
-  const d = parseInt(pin[3], 10);
-  if (d >= 1 && d <= 5) return "success";
-  if (d <= 7) return "processing";
-  if (d === 8) return "failed";
-  return "refunded";
-}
 
 export function PayScreen() {
   const router = useRouter();
@@ -54,7 +46,6 @@ export function PayScreen() {
   });
   const [upiOpen, setUpiOpen] = useState(false);
   const [upiStatus, setUpiStatus] = useState("");
-  const [mpinOpen, setMpinOpen] = useState(false);
   const [upiTopped, setUpiTopped] = useState(false);
   const [loadingBillerPayment, setLoadingBillerPayment] = useState(false);
   const [showPlans, setShowPlans] = useState(false);
@@ -168,7 +159,6 @@ export function PayScreen() {
         wallet.credit(short);
         setUpiTopped(true);
         toast(`Rs ${inr(short)} added to wallet`);
-        setMpinOpen(true);
       }
     }, 1200);
   }
@@ -304,7 +294,7 @@ export function PayScreen() {
       )}
 
       {/* Action */}
-      <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-app border-t border-border bg-surface p-3">
+      <div className="fixed inset-x-0 bottom-0 z-30 mx-auto max-w-app md:max-w-2xl lg:max-w-2xl border-t border-border bg-surface p-3">
         <button
           disabled={!amtOk || loadingBillerPayment}
           onClick={async () => {
@@ -378,7 +368,6 @@ export function PayScreen() {
               }
             } else {
               if (short > 0) setUpiOpen(true);
-              else setMpinOpen(true);
             }
           }}
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3.5 font-display text-[13.5px] font-semibold text-white active:scale-[0.985] disabled:opacity-40 disabled:active:scale-100 transition shadow-xs"
@@ -420,7 +409,6 @@ export function PayScreen() {
         <div className="min-h-[18px] pt-1 text-center text-[12px] font-semibold text-text-2">{upiStatus}</div>
       </Sheet>
 
-      <MpinSheet open={mpinOpen} onClose={() => setMpinOpen(false)} onComplete={(pin) => { setMpinOpen(false); finish(statusFromPin(pin), paidVia, walletPortion); }} />
 
       {showPlans && (
         <ViewPlan

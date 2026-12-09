@@ -424,37 +424,37 @@ useEffect(() => {
                 {/* 4-Column Divided Benefits Grid */}
                 <div className="mt-1.5 grid grid-cols-4 divide-x divide-border rounded-xl py-2.5 text-center">
                   <div className="min-w-0 px-1">
-                    <div className="flex min-h-[24px] items-start justify-center text-[10px] font-extrabold leading-tight">
+                    <div className="flex min-h-[24px] items-start justify-center text-[10px] lg:text-[13px] md:text-[13px] font-extrabold leading-tight">
                       <HighlightText text={voice} query={searchQuery} />
                     </div>
-                    <div className="mt-0.5 text-[10.5px] font-medium text-text-3">
+                    <div className="mt-0.5 text-[10.5px] lg:text-[12px] md:text-[12px] font-medium text-text-3">
                       {t("plans.calls", "Calls")}
                     </div>
                   </div>
 
                   <div className="min-w-0 px-1">
-                    <div className="flex min-h-[24px] items-start justify-center text-[10px] font-extrabold leading-tight">
+                    <div className="flex min-h-[24px] items-start justify-center text-[10px] lg:text-[13px] md:text-[13px] font-extrabold leading-tight">
                       <HighlightText text={sms} query={searchQuery} />
                     </div>
-                    <div className="mt-0.5 text-[10.5px] font-medium text-text-3">
+                    <div className="mt-0.5 text-[10.5px] lg:text-[12px] md:text-[12px] font-medium text-text-3">
                       {t("plans.sms", "SMS")}
                     </div>
                   </div>
 
                   <div className="min-w-0 px-1">
-                    <div className="flex min-h-[24px] items-start justify-center text-[10px] font-extrabold leading-tight break-words">
+                    <div className="flex min-h-[24px] items-start justify-center text-[10px] lg:text-[13px] md:text-[13px] font-extrabold leading-tight break-words">
                       <HighlightText text={data} query={searchQuery} />
                     </div>
-                    <div className="mt-0.5 text-[10.5px] font-medium text-text-3">
+                    <div className="mt-0.5 text-[10.5px] lg:text-[12px] md:text-[12px] font-medium text-text-3">
                       {t("plans.data", "Data")}
                     </div>
                   </div>
 
                   <div className="min-w-0 px-1">
-                    <div className="flex min-h-[24px] items-start justify-center text-[10px] font-extrabold leading-tight">
+                    <div className="flex min-h-[24px] items-start justify-center text-[10px] lg:text-[13px] md:text-[13px] font-extrabold leading-tight">
                       <HighlightText text={val} query={searchQuery} />
                     </div>
-                    <div className="mt-0.5 text-[10.5px] font-medium text-text-3">
+                    <div className="mt-0.5 text-[10.5px] lg:text-[12px] md:text-[12px] font-medium text-text-3">
                       {t("plans.validity", "Validity")}
                     </div>
                   </div>
@@ -496,7 +496,7 @@ useEffect(() => {
                       e.stopPropagation();
                       setSheetPlan(p);
                     }}
-                    className="flex items-center gap-1 text-[11.5px] font-bold text-primary"
+                    className="flex items-center gap-1 text-[11.5px] lg:text-[13px] md:text-[13px] font-bold text-primary"
                   >
                     View more
                     <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-primary">
@@ -523,7 +523,7 @@ useEffect(() => {
                 Rs <HighlightText text={inr(Number(sheetPlan.rs ?? sheetPlan.amt ?? 0))} query={searchQuery} />
               </span>
               {sheetPlan.per_day_cost > 0 && (
-                <span className="rounded-full bg-primary-soft px-3 py-1 text-[12px] font-bold text-primary">
+                <span className="rounded-full bg-primary-soft px-3 py-1 text-[12px] lg:text-[13px] md:text-[13px] font-bold text-primary">
                   Rs {sheetPlan.per_day_cost}/day
                 </span>
               )}
@@ -534,38 +534,38 @@ useEffect(() => {
               {/* 4-Column Divided Benefits Grid */}
               <div className="grid grid-cols-4 divide-x divide-border rounded-xl py-2.5 text-center">
                 <div className="px-1 min-w-0">
-                  <div className="text-[10px] leading-tight break-words min-h-[24px] font-extrabold text-text-1">
+                  <div className="text-[10px] lg:text-[14px] md:text-[14px] leading-tight break-words min-h-[24px] font-extrabold text-text-1">
                     <HighlightText text={sheetPlan.voice || sheetPlan.calls || "-"} query={searchQuery} />
                   </div>
-                  <div className="mt-0.5 text-[10.5px] font-medium text-text-3">{t("plans.calls", "Calls")}</div>
+                  <div className="mt-0.5 text-[10.5px] lg:text-[13px] md:text-[13px] font-medium text-text-3">{t("plans.calls", "Calls")}</div>
                 </div>
                 <div className="px-1 min-w-0">
-                  <div className="break-words min-h-[24px] text-[10px] leading-tight font-extrabold text-text-1">
+                  <div className="break-words min-h-[24px] text-[10px] lg:text-[14px] md:text-[14px] leading-tight font-extrabold text-text-1">
                     <HighlightText text={sheetPlan.sms || "-"} query={searchQuery} />
                   </div>
-                  <div className="mt-0.5 text-[11px] min-h-[24px] break-words leading-tight font-medium text-text-3">{t("plans.sms", "SMS")}</div>
+                  <div className="mt-0.5 text-[11px] lg:text-[13px] md:text-[13px] min-h-[24px] break-words leading-tight font-medium text-text-3">{t("plans.sms", "SMS")}</div>
                 </div>
                 <div className="px-1 min-w-0">
-                  <div className="text-[10px] font-extrabold text-text-1 break-words leading-tight min-h-[24px]">
+                  <div className="text-[10px] lg:text-[14px] md:text-[14px] font-extrabold text-text-1 break-words leading-tight min-h-[24px]">
                     <HighlightText text={sheetPlan.data || "-"} query={searchQuery} />
                   </div>
-                  <div className="mt-0.5 text-[10.5px] font-medium text-text-3">{t("plans.data", "Data")}</div>
+                  <div className="mt-0.5 text-[10.5px] lg:text-[13px] md:text-[13px] font-medium text-text-3">{t("plans.data", "Data")}</div>
                 </div>
                 <div className="px-1 min-w-0">
-                  <div className="text-[10px] font-extrabold text-text-1 break-words leading-tight min-h-[24px]">
+                  <div className="text-[10px] lg:text-[14px] md:text-[14px] font-extrabold text-text-1 break-words leading-tight min-h-[24px]">
                     <HighlightText text={sheetPlan.validity || sheetPlan.val || "-"} query={searchQuery} />
                   </div>
-                  <div className="mt-0.5 text-[10.5px] font-medium text-text-3">{t("plans.validity", "Validity")}</div>
+                  <div className="mt-0.5 text-[10.5px] lg:text-[13px] md:text-[13px] font-medium text-text-3">{t("plans.validity", "Validity")}</div>
                 </div>
               </div>
 
               {/* DESCRIPTION SECTION */}
               {(sheetPlan.description || sheetPlan.desc) && (
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-text-3">
+                  <div className="text-[11px] lg:text-[12px] md:text-[12px] font-bold uppercase tracking-wider text-text-3">
                     Description
                   </div>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-text-2 whitespace-pre-line">
+                  <p className="mt-1.5 text-[12.5px] lg:text-[14px] md:text-[14px] leading-relaxed text-text-2 whitespace-pre-line">
                     <HighlightText text={sheetPlan.description || sheetPlan.desc} query={searchQuery} />
                   </p>
                 </div>
@@ -574,7 +574,7 @@ useEffect(() => {
               {/* ADDITIONAL BENEFITS SECTION */}
               {sheetPlan.additional_benefits && sheetPlan.additional_benefits.length > 0 && (
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-text-3">
+                  <div className="text-[11px] lg:text-[12px] md:text-[12px] font-bold uppercase tracking-wider text-text-3">
                     Additional Benefits
                   </div>
                   <div className="mt-2 flex flex-col divide-y divide-border">
@@ -582,11 +582,11 @@ useEffect(() => {
                       <div key={bIdx} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
                         <BenefitAvatar item={b} index={bIdx} />
                         <div className="min-w-0 flex-1">
-                          <span className="block text-[13px] font-bold text-text-1">
+                          <span className="block text-[13px] lg:text-[14px] md:text-[14px] font-bold text-text-1">
                             <HighlightText text={b.title || b.name} query={searchQuery} />
                           </span>
                           {b.description && (
-                            <span className="block text-[11.5px] font-medium text-text-3">
+                            <span className="block text-[11.5px] lg:text-[12.5px] md:text-[12.5px] font-medium text-text-3">
                               <HighlightText text={b.description} query={searchQuery} />
                             </span>
                           )}
@@ -606,7 +606,7 @@ useEffect(() => {
                   const p = sheetPlan;
                   selectPlan(p);
                 }}
-                className="w-full rounded-xl bg-primary px-4 py-3.5 font-display text-[14px] font-bold text-white shadow-xs active:scale-[0.985] transition"
+                className="w-full rounded-xl bg-primary px-4 py-3.5 font-display text-[14px] lg:text-[15px] md:text-[15px] font-bold text-white shadow-xs active:scale-[0.985] transition"
               >
                 {t("plans.selectButton", "Select Plan")}
               </button>

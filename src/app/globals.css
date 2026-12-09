@@ -80,3 +80,36 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+@keyframes fingerprint-scan {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(9rem);
+  }
+}
+
+@keyframes fingerprint-glow {
+  0% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(9rem);
+    opacity: 0.2;
+  }
+}
+
+.fingerprint-laser {
+  animation: fingerprint-scan 1.8s ease-in-out infinite alternate;
+}
+
+.fingerprint-scan {
+  animation: fingerprint-glow 1.8s ease-in-out infinite alternate;
+}
+

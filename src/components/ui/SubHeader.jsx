@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 
-export function SubHeader({ title, backHref, showImg = true }) {
+export function SubHeader({ title, backHref, showImg = true, rightElement = null }) {
   const router = useRouter();
 
   const handleBack = () => {
@@ -27,9 +27,11 @@ export function SubHeader({ title, backHref, showImg = true }) {
         </svg>
       </button>
       <h1 className="font-display text-[16px] text-white font-semibold">{title}</h1>
-      {showImg && (
+      {rightElement ? (
+        <div className="ml-auto flex items-center">{rightElement}</div>
+      ) : showImg ? (
         <img src="/bharat-connect-reverse-logo.png" alt="Bharat Connect" className="h-[2.55rem] ml-auto object-containn" />
-      )}  
+      ) : null}  
     </div>
   );
 }

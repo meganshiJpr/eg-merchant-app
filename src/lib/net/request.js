@@ -63,9 +63,14 @@ export async function request(path, opts = {}) {
     throw new ApiError(res.status, "HTTP_ERROR", "Something went wrong. Please try again.");
   }
 
-  // Backend { success, message, data } envelope.
-  if (payload && typeof payload === "object" && "success" in payload) {
-    const ok = payload.success === 1 || payload.success === true;
+  // Backend { success, message, data } or { status, message, data } envelope.
+  if (payload && typeof payload === "object" && ("success" in payload || "status" in payload)) {
+    const ok =
+      payload.success === 1 ||
+      payload.success === true ||
+      payload.status === 1 ||
+      payload.status === true;
+
     if (!ok) {
       // App-level session expiry (success:0, message "EXPIRED").
       if (isExpiredMessage(payload.message) || isExpiredMessage(payload.code)) {
@@ -74,20 +79,26 @@ export async function request(path, opts = {}) {
       }
       throw new ApiError(
         res.status || 200,
-        payload.code ?? "API_ERROR",
-        payload.message ?? "Request failed. Please try again.",
+        payload.action || payload.code || "API_ERROR",
+        payload.message || payload.error || "Request failed. Please try again.",
         payload,
       );
     }
     
-    let resData = payload.data;
+    let resData = payload.data !== undefined ? payload.data : payload.response;
+    if (resData === undefined) {
+      return payload;
+    }
+
     if (typeof resData === "string") {
       try {
         const parsed = JSON.parse(resData);
         if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
           return {
             success: payload.success,
+            status: payload.status,
             message: payload.message,
+            ...(payload.response !== undefined ? { response: payload.response } : {}),
             ...parsed,
           };
         }
@@ -97,7 +108,9 @@ export async function request(path, opts = {}) {
     } else if (resData && typeof resData === "object" && !Array.isArray(resData)) {
       return {
         success: payload.success,
+        status: payload.status,
         message: payload.message,
+        ...(payload.response !== undefined ? { response: payload.response } : {}),
         ...resData,
       };
     }
@@ -105,9 +118,15 @@ export async function request(path, opts = {}) {
     return resData;
   }
 
-  // No envelope: pass the payload through unchanged.
+  // Non-envelope HTTP failure: preserve payload message/action if present
   if (!res.ok) {
-    throw new ApiError(res.status, "HTTP_ERROR", "Something went wrong. Please try again.");
+    const actualMessage =
+      (payload && typeof payload === "object" && (payload.message || payload.error || payload.msg)) ||
+      "Something went wrong. Please try again.";
+    const actionOrCode =
+      (payload && typeof payload === "object" && (payload.action || payload.code)) ||
+      "HTTP_ERROR";
+    throw new ApiError(res.status, actionOrCode, actualMessage, payload);
   }
   return payload;
 }

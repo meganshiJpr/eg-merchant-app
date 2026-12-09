@@ -8,6 +8,7 @@ const DEVICE_TYPE = "mobileweb";
 const DUMMY_FCM_TOKEN = "dummy_fcm_token_123456";
 const BANK_API_URL = "/mobile/banking";
 const MERCHANT_API_URL = "/merchant";
+const AEPS_API = "apisf/Apiaeps"
 
 export async function apish(...args) {
   let baseUrl;
@@ -93,7 +94,7 @@ export async function apish(...args) {
     const metadata = {};
     const files = {};
 
-    const knownFileKeys = ["kyc_terms_pdf", "selfie", "video", "document", "file", "image"];
+    const knownFileKeys = ["kyc_terms_pdf", "selfie", "video", "document", "file", "image", "shop_image", "shop_video"];
 
     Object.keys(rawBody).forEach((key) => {
       const val = rawBody[key];
@@ -139,7 +140,6 @@ export async function apish(...args) {
         pair[1] instanceof File ? `File(${pair[1].name}, ${pair[1].size} bytes)` : pair[1]
       );
     }
-    console.log("=======================================================");
 
     return post(endpoint, formData, { ...opts, headers: hybridHeaders, auth: false });
   }

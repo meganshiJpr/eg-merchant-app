@@ -296,7 +296,7 @@ export default function DepositsPage() {
   const amountError = refundSheetOpen ? getAmountValidationError() : null;
 
   return (
-    <div className="min-h-screen bg-[#f4f5fa] pb-24 max-w-app mx-auto text-text-1">
+    <div className="min-h-screen bg-[#f4f5fa] pb-24 max-w-app mx-auto md:max-w-2xl lg:max-w-2xl text-text-1">
       <SubHeader title="Deposit Reports" backHref="/reports" showImg={false} />
 
       <div className="p-4 space-y-4">
@@ -354,7 +354,6 @@ export default function DepositsPage() {
               const statusStr = String(item.payment_status || item.status || "SUCCESS").toUpperCase();
               const isSuccess = statusStr === "SUCCESS";
               const isFailed = statusStr === "FAILED" || statusStr === "FAILURE";
-
               const totalAmt = Number(item.total_amount || item.amount || 0);
               const chargeAmt = Number(item.charge || 0);
               const finalAmt = Number(item.final_amount || (totalAmt - chargeAmt));

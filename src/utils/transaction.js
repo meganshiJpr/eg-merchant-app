@@ -107,6 +107,12 @@ export function getDateRange(tab) {
 
   if (tab === "all") return { from: "", to: "" };
   if (tab === "today") return { from: to, to };
+  if (tab === "yesterday") {
+    const y = new Date(today);
+    y.setDate(today.getDate() - 1);
+    const yStr = format(y);
+    return { from: yStr, to: yStr };
+  }
 
   const from = new Date(today);
   if (tab === "7days") {

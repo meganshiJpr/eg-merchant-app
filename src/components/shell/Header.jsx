@@ -35,7 +35,7 @@ export function Header() {
           {initials(name)}
         </div>
         <div className="min-w-0">
-          <div className="text-[11px] text-text-3">{greeting()}</div>
+          <div className="text-[11px] lg:text-[13px] md:text-[13px] text-text-3">{greeting()}</div>
           <div className="truncate text-[13.5px] font-semibold">
             {dashboardLoading ? t("status.processing", "Loading...") : name}
           </div>

@@ -2,7 +2,6 @@ import { PlainCodec } from "./codec";
 import { AesCodec } from "./aes";
 import { ApishCodec } from "./apishCodec";
 import { HttpTransport } from "./httpTransport";
-import { env } from "@/config/env";
 
 /**
  * NEXT_PUBLIC_ENCRYPT selects the codec:
@@ -11,10 +10,10 @@ import { env } from "@/config/env";
  *   (unset) → PlainCodec  (plaintext JSON)
  */
 
-const BASE_URL = env.apiBaseUrl;
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 function pickCodec() {
-  switch (env.encryptMode) {
+  switch (process.env.NEXT_PUBLIC_ENCRYPT) {
     case "apish": return new ApishCodec();
     case "aes": return new AesCodec();
     case "apisi": return new ApishCodec();

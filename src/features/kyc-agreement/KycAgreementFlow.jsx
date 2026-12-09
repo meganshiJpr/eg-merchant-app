@@ -89,7 +89,6 @@ export function KycAgreementFlow() {
     setLoadingKyc(true);
     setApiError("");
     try {
-      console.log("[KYC API] Fetching merchant/getKycTermsAndConditions...");
       const res = await getKycTermsAndConditions();
       console.log("[KYC API] Raw API Response:", res);
 

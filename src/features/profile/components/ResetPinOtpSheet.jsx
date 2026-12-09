@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Cookies from "js-cookie";
 import { useTranslation } from "react-i18next";
 import { Sheet } from "@/components/ui/Sheet";
 import { useToast } from "@/components/ui/Toast";
@@ -20,7 +19,11 @@ export function ResetPinOtpSheet({ open, onClose, mobile = "" }) {
   const [loading, setLoading] = useState(false);
   const [sendingOtp, setSendingOtp] = useState(false);
 
-  const getActiveMobile = Cookies.get("authMobile") || "";
+  const dashboardData = JSON.parse(
+    sessionStorage.getItem("dashboard_data_session") || "{}"
+  );
+
+  const getActiveMobile =  dashboardData?.mobile || "";
 
   const resetForm = () => {
     setOtp("");
@@ -40,10 +43,11 @@ export function ResetPinOtpSheet({ open, onClose, mobile = "" }) {
   const fetchOtp = async () => {
     setSendingOtp(true);
     setErr("");
-    const userMobile = getActiveMobile;
+
+    //
 
     try {
-      const res = await getOtpForMpinReset({ mobile: userMobile });
+      const res = await getOtpForMpinReset({ mobile: getActiveMobile });
       const token = res?.otp_token || res?.data?.otp_token || res?.token || "";
       if (token) {
         setOtpToken(token);

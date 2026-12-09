@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { useAuthStore } from "@/lib/auth/store";
@@ -15,8 +15,8 @@ import { ResetPinOtpSheet } from "@/features/profile/components/ResetPinOtpSheet
 import { LanguageSelectionSheet } from "@/features/profile/components/LanguageSelectionSheet";
 
 function initials(name) {
-  const p = name.trim().split(/\s+/);
-  return (p[0][0] + (p[1]?.[0] ?? "")).toUpperCase();
+  const parts = name.trim().split(/\s+/);
+  return parts.slice(0, 2).map((part) => part[0]).join("").toUpperCase();
 }
 
 export default function ProfilePage() {
@@ -32,7 +32,31 @@ export default function ProfilePage() {
   const [pinOpen, setPinOpen] = useState(false);
   const [resetOtpOpen, setResetOtpOpen] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
-  const name = merchant?.name || "Ramesh Kumar";
+  const [data,setData] = useState({})
+
+useEffect(() => {
+  try {
+    const storedData = sessionStorage.getItem("dashboard_data_session");
+
+    if (!storedData) {
+      console.log("dashboard_data_session not found");
+      return;
+    }
+
+    let parsedData = JSON.parse(storedData);
+
+    if (typeof parsedData === "string") {
+      parsedData = JSON.parse(parsedData);
+    }
+    console.log("Dashboard Session Data:", parsedData);
+    setData(parsedData);
+  } catch (error) {
+    console.error("Error reading dashboard session:", error);
+  }
+}, []);
+
+
+  const name = data?.name || "Ramesh Kumar";
   const shop = merchant?.shopName || "Shri Balaji Mobile Store";
   const isKycDone = merchant?.isKycCompleted === true || merchant?.kycStatus === "verified";
   const kycLabel = isKycDone ? "KYC Verified" : "KYC Pending";
@@ -47,28 +71,58 @@ export default function ProfilePage() {
     bn: "বাংলা (Bengali)",
   };
   const currentLangLabel = LANG_DISPLAY_NAMES[language] || "English";
-
+  
   return (
     <div className="flex flex-col gap-4 p-4">
       {/* Hero */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-violet px-4 pb-5 pt-5 text-white">
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/20 font-display text-[22px] font-bold">
-              {initials(name)} 
-              
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-violet px-5 py-5 text-white">
+        {/* Profile Header */}
+        <div className="mb-4 inline-flex rounded-3xl border border-white/20 bg-white/10 px-2 py-1">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-white">
+            {data?.user_type || "Merchant"} Profile
+          </span>
+        </div>  
+
+        <div className="flex items-center gap-4">
+          {/* Profile Initials */}
+          <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full border-2 border-white/25 bg-white/20 font-display text-2xl font-bold shadow-inner">
+            {initials(name || "User")}
+          </div>
+
+          {/* Profile Details */}
+          <div className="min-w-0 flex-1">
+            <div className="truncate font-display text-xl font-bold tracking-tight">
+              {name || "User"}
+            </div>
+
+            <div className="mt-1 truncate text-sm font-medium text-white/90">
+              {data?.shop_name || "Shop not added"}
+            </div>
+
+            {/* Email */}
+            <div className="mt-2 flex min-w-0 items-center gap-1.5 text-xs text-white/75">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="shrink-0"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg>
+              <span className="truncate">
+                {data?.email || "—"}
+              </span>
             </div>
           </div>
-          <div className="min-w-0">
-            <div className="font-display text-[17px] font-bold">{name}</div>
-            <div className="truncate text-[12px] opacity-90">{shop}</div>
-            <span className={`mt-1.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold ${kycTone}`}>
-              {kycLabel} 
-            </span>
-          </div>
         </div>
-        <div className="mono mt-3 text-[11px] opacity-80">{t("profile:merchantId")} · EGM48291057</div>
-      </div>
+</div>
 
       <MenuGroup label={t("profile:sections.account")}>
         <MenuRow icon={<g dangerouslySetInnerHTML={{ __html: ICONS.user }} />} iconBg="var(--primary-soft)" iconColor="var(--primary)" title={t("profile:menu.personalDetails")} sub={t("profile:menu.personalDetailsSub")} onClick={() => router.push("/profile/personal")} />
@@ -99,7 +153,6 @@ export default function ProfilePage() {
       <MenuGroup label={t("profile:sections.support")}>
         <MenuRow icon={<g dangerouslySetInnerHTML={{ __html: ICONS.help }} />} iconBg="var(--violet-soft)" iconColor="var(--violet)" title={t("profile:menu.Help & Support")} sub={t("profile:menu.HelpSupportSub")} onClick={() => router.push("/profile/support")} />
         <MenuRow iconImage="/B-mnemonic-reverse.png" iconBg="var(--primary)" title={t("profile:menu.complaints")} sub={t("profile:menu.complaintsSub")} onClick={() => router.push("/profile/complaint-registration")} />
-        <MenuRow iconImage="/B-mnemonic-reverse.png" iconBg="var(--primary)" title={t("profile:menu.transactionHistory")} sub={t("profile:menu.transactionHistorySub")} onClick={() => router.push("/profile/transaction-history")} />
         <MenuRow icon={<g dangerouslySetInnerHTML={{ __html: ICONS.logout }} />} iconBg="var(--accent-soft)" iconColor="var(--accent)" title={t("profile:logoutModal.confirm")} danger onClick={() => setLogoutOpen(true)} right={<span />} />
       </MenuGroup>
 

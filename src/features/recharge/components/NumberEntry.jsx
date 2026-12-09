@@ -397,9 +397,9 @@ export function NumberEntry({ historyData, onDetected }) {
   return (
     <div>
       {/* Searchbar Input */}
-      <div className="mb-2.5 text-[12.5px] font-semibold text-text-2">{t("numberEntry.customerMobile")}</div>
+      <div className="mb-2.5 text-[12.5px] lg:text-[14px] font-semibold text-text-2">{t("numberEntry.customerMobile")}</div>
       <div className="flex items-center gap-2 rounded-xl border-[1.5px] border-border bg-surface px-3.5 py-3 focus-within:border-primary">
-        <span className="mono text-[14px] font-medium text-text-3">+91</span>
+        <span className="mono text-[14px] lg:text-[16px] font-medium text-text-3">+91</span>
         <input
           value={value}
           onChange={(e) => onInput(e.target.value)}
@@ -439,22 +439,22 @@ export function NumberEntry({ historyData, onDetected }) {
                 <div
                   key={s.num}
                   onClick={() => pick(s)}
-                  className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-surface px-3.5 py-2 text-left shadow-xs transition active:scale-[0.985]"
+                  className="flex w-full cursor-pointer items-center gap-3 rounded-xl border border-border bg-surface px-3.5 py-2 lg:py-2 text-left shadow-xs transition active:scale-[0.985]"
                 >
                   <div
-                    className="flex h-10 w-10 flex-none items-center justify-center rounded-full font-display text-[13px] font-bold text-white shadow-xs"
+                    className="flex h-10 w-10 lg:h-12 lg:w-12 flex-none items-center justify-center rounded-full font-display text-[13px] font-bold text-white shadow-xs"
                     style={{ background: "linear-gradient(135deg, #F07800 0%, #E40000 100%)" }}
                   >
                     MN
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="block truncate text-[13.5px] font-bold text-text-1">{s.name}</span>
-                    <span className="mono block text-[12px] font-medium text-text-2">{s.num}</span>
+                    <span className="block truncate text-[13.5px] lg:text-[14px] font-bold text-text-1">{s.name}</span>
+                    <span className="mono block text-[12px] lg:text-[14px] font-medium text-text-2">{s.num}</span>
                     {s.subtitle && (
-                      <span className="block text-[11.5px] font-semibold text-primary">{s.subtitle}</span>
+                      <span className="block text-[11.5px] lg:text-[13px] font-semibold text-primary">{s.subtitle}</span>
                     )}
                   </div>
-                  <span className="flex-none rounded-full bg-primary-soft px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-primary">
+                  <span className="flex-none rounded-full bg-primary-soft px-2.5 py-0.5 text-[9.5px] lg:text-[11px] font-bold uppercase tracking-wider text-primary">
                     {t("numberEntry.selfTag")}
                   </span>
                 </div>
@@ -466,8 +466,8 @@ export function NumberEntry({ historyData, onDetected }) {
           {filteredRecents.length > 0 && (
             <div>
               <div className="mb-2 flex items-center justify-between px-1">
-                <span className="font-display text-[13px] font-bold text-text-1">{t("numberEntry.recentTitle")}</span>
-                <button className="text-[12px] font-bold text-primary">{t("numberEntry.viewAll")}</button>
+                <span className="font-display text-[13px] lg:text-[14px] font-bold text-text-1">{t("numberEntry.recentTitle")}</span>
+                <button className="text-[12px] lg:text-[13px] font-bold text-primary">{t("numberEntry.viewAll")}</button>
               </div>
 
               <div className="flex flex-col gap-2">
@@ -475,21 +475,21 @@ export function NumberEntry({ historyData, onDetected }) {
                   <button
                     key={`${s.num}-${idx}`}
                     onClick={() => pick(s)}
-                    className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface px-3.5 h-16 text-left shadow-xs transition active:scale-[0.985]"
+                    className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface px-3.5 py-2 lg:py-3 text-left shadow-xs transition active:scale-[0.985]"
                   >
                     {s.logo ? (
                       <img
                         src={s.logo}
                         alt={s.name}
-                        className="h-10 w-10 flex-none rounded-full border border-border bg-page object-cover shadow-xs"
+                        className="h-10 w-10 lg:h-12 lg:w-12 flex-none rounded-full border border-border bg-page object-cover shadow-xs"
                         onError={(e) => {
                           e.target.style.display = "none";
                           if (e.target.nextSibling) e.target.nextSibling.style.display = "flex";
-                        }}
+                        }}  
                       />
                     ) : null}
                     <span
-                      className="flex h-10 w-10 flex-none items-center justify-center rounded-full font-display text-[12px] font-bold text-white shadow-xs"
+                      className="flex h-10 w-10 lg:h-12 lg:w-12 flex-none items-center justify-center rounded-full font-display text-[12px] font-bold text-white shadow-xs"
                       style={{
                         background: s.color || "#EE2E7B",
                         display: s.logo ? "none" : "flex",
@@ -499,11 +499,11 @@ export function NumberEntry({ historyData, onDetected }) {
                     </span>
 
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13.5px] font-bold text-text-1">{s.name}</span>
-                      <span className="mono block text-[12px] font-medium text-text-2">{s.num}</span>
+                      <span className="block truncate text-[13.5px] lg:text-[14px] font-bold text-text-1">{s.name}</span>
+                      <span className="mono block text-[12px] lg:text-[13px] font-medium text-text-2">{s.num}</span>
                       {s.subtitle && (
                         <span
-                          className={`block text-[11.5px] font-medium ${
+                          className={`block text-[11.5px] lg:text-[12px] font-medium ${
                             s.subtitle.startsWith("Continue") ? "font-semibold text-primary" : "text-text-3"
                           }`}
                         >
@@ -512,7 +512,7 @@ export function NumberEntry({ historyData, onDetected }) {
                       )}
                     </span>
 
-                    <span className="flex-none rounded-full bg-teal-soft px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-teal">
+                    <span className="flex-none rounded-full bg-teal-soft px-2.5 py-0.5 text-[9.5px] lg:text-[11px] font-bold uppercase tracking-wider text-teal">
                       {t("numberEntry.recentTag")}
                     </span>
                   </button>
@@ -524,7 +524,7 @@ export function NumberEntry({ historyData, onDetected }) {
           {/* 3. ALL CONTACTS SECTION */}
           {filteredContacts.length > 0 && (
             <div>
-              <div className="mb-2 px-1 font-display text-[13px] font-bold text-text-1">{t("numberEntry.allContact")}</div>
+              <div className="mb-2 px-1 font-display text-[13px] lg:text-[14px] font-bold text-text-1">{t("numberEntry.allContact")}</div>
 
               <div className="flex flex-col gap-2">
                 {filteredContacts.map((s, idx) => (
@@ -534,9 +534,9 @@ export function NumberEntry({ historyData, onDetected }) {
                     className="flex w-full items-center gap-3 rounded-2xl border border-border bg-surface px-3.5 py-3 text-left shadow-xs transition active:scale-[0.985]"
                   >
                     <span
-                      className="flex h-10 w-10 flex-none items-center justify-center rounded-full font-display text-[12px] font-bold text-white shadow-xs"
+                      className="flex h-10 w-10 lg:h-12 lg:w-12 flex-none items-center justify-center rounded-full font-display text-[12px] lg:text-[14px] font-bold text-white shadow-xs"
                       style={{
-                        background: s.name.startsWith("+91")
+                        background: s.name.startsWith("+91")  
                           ? "linear-gradient(135deg, #F07800 0%, #E40000 100%)"
                           : s.color || "var(--primary)",
                       }}
@@ -551,11 +551,11 @@ export function NumberEntry({ historyData, onDetected }) {
                     </span>
 
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[13.5px] font-bold text-text-1">{s.name}</span>
-                      <span className="mono block text-[12px] font-medium text-text-3">{s.num}</span>
+                      <span className="block truncate text-[13.5px] lg:text-[14px] font-bold text-text-1">{s.name}</span>
+                      <span className="mono block text-[12px] lg:text-[13px] font-medium text-text-3">{s.num}</span>
                     </span>
 
-                    <span className="flex-none rounded-full border border-border bg-page px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-text-3">
+                    <span className="flex-none rounded-full border border-border bg-page px-2.5 py-0.5 text-[9.5px] lg:text-[11px] font-bold uppercase tracking-wider text-text-3">
                       {t("numberEntry.contactTag")}
                     </span>
                   </button>
@@ -573,7 +573,7 @@ export function NumberEntry({ historyData, onDetected }) {
           <div className="flex flex-col gap-4 py-2">
             <h2 className="font-display text-[16px] font-bold text-text-1">{t("numberEntry.selectOperator")}</h2>
 
-            <div className="flex flex-col gap-2 max-h-[60vh] overflow-y-auto no-scrollbar">
+            <div className="flex flex-col lg:grid lg:grid-cols-2 md:grid md:grid-cols-2  gap-2 max-h-[60vh] overflow-y-auto no-scrollbar">
               {prepaidOps.map((op) => {
                 const isSelected = String(selectedOp?.id) === String(op.id);
                 const opLogoUrl = op.logo
@@ -637,7 +637,7 @@ export function NumberEntry({ historyData, onDetected }) {
               </button>
             </div>
 
-            <div className="flex flex-col gap-2 max-h-[55vh] overflow-y-auto no-scrollbar">
+            <div className="flex flex-col lg:grid lg:grid-cols-2 md:grid md:grid-cols-2 gap-2 max-h-[55vh] overflow-y-auto no-scrollbar">
               {rawCircles.map((circleObj, cIdx) => {
                 const isSelected =
                   String(selectedCircle?.id) === String(circleObj.id) ||

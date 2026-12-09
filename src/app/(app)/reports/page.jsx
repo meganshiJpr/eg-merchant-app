@@ -32,7 +32,7 @@ export default function ReportsPage() {
     <div className="flex flex-col gap-4 p-4">
       {GROUPS.map((g) => (
         <section key={g.title} className="rounded-2xl border border-border bg-surface p-2">
-          <div className="px-2 py-2 text-[11px] font-bold uppercase tracking-wider text-text-3">{g.title}</div>
+          <div className="px-2 py-2 text-[11px] lg:text-[13px] md:text-[13px] font-bold uppercase tracking-wider text-text-3">{g.title}</div>
           {g.rows.map((r) => (
             <button
               key={r.label}
@@ -45,8 +45,8 @@ export default function ReportsPage() {
                 </svg>
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-semibold">{r.label}</span>
-                <span className="block text-[11px] text-text-3">{r.sub}</span>
+                <span className="block text-[13px] lg:text-[14px] md:text-[14px] font-semibold">{r.label}</span>
+                <span className="block text-[11px] lg:text-[12px] md:text-[12px] text-text-3">{r.sub}</span>
               </span>
               <svg viewBox="0 0 24 24" className="h-4 w-4 flex-none fill-text-3">
                 <path d="M8.5 4.5 16 12l-7.5 7.5-1.8-1.8L12.4 12 6.7 6.3Z" />
